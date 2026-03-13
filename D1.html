@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kiểm tra tuổi</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#6dd5ed,#2193b0);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    width:300px;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+    width:120px;
+    margin-top:10px;
+}
+
+button{
+    padding:10px 20px;
+    margin-top:15px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    background:#2193b0;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#176f86;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+img{
+    margin-top:15px;
+    width:200px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Nhập tuổi của bạn</h2>
+
+<input type="number" id="age" placeholder="Nhập tuổi">
+
+<br>
+<button onclick="checkAge()">Xác nhận</button>
+
+<div id="result"></div>
+
+<img id="meme" src="" style="display:none;">
+
+</div>
+
+<script>
+
+function checkAge(){
+
+let age = document.getElementById("age").value;
+let result = document.getElementById("result");
+let meme = document.getElementById("meme");
+
+if(age >= 1 && age <= 20){
+
+    result.innerHTML = "Bạn còn non và xanh lắm 🌱";
+    meme.src = "2/anh1.jpg";
+    meme.style.display = "block";
+
+}
+else if(age >= 21 && age <= 50){
+
+    result.innerHTML = "Có nhà xe chưa? 🚗🏠";
+    meme.src = "2/anh2.jpg";
+    meme.style.display = "block";
+
+}
+else if(age >= 51 && age <= 100){
+
+    result.innerHTML = "Còn thở không? 😆";
+    meme.src = "2/anh3.jpg";
+    meme.style.display = "block";
+
+}
+else if(age > 100){
+
+    result.innerHTML = "Tuổi không hợp lệ!";
+    meme.style.display = "none";
+
+}
+else{
+
+    result.innerHTML = "Vui lòng nhập tuổi hợp lệ!";
+    meme.style.display = "none";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
